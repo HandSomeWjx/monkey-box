@@ -1,4 +1,4 @@
-# 浏览器油猴脚本
+# monkey-box
 
 个人长期维护的三个小工具，分别用于视频调速和网盘直开。可在 Edge、Chrome、Safari 中配合 [Tampermonkey](https://www.tampermonkey.net/) 使用。
 
@@ -8,9 +8,9 @@
 
 | 脚本 | 版本 | 网站 | 浏览器 | 用途 | 安装 |
 | --- | --- | --- | --- | --- | --- |
-| YouTube 倍速滑条 | 2.8.6 | YouTube | Edge / Chrome / Safari | 分别设置平时和长按时的播放速度 | [安装](https://raw.githubusercontent.com/HandSomeWjx/userscripts/main/scripts/youtube-speed-wheel.user.js) |
-| Gamer520 百度网盘直开 | 1.4.2 | gamer520.com、gamers520.com 及子域名 | Edge / Chrome / Safari | 在电脑上点击二维码打开网盘 | [安装](https://raw.githubusercontent.com/HandSomeWjx/userscripts/main/scripts/gamer520-baidu-direct.user.js) |
-| B站播放器倍速 | 1.1.8 | www.bilibili.com | Edge / Chrome / Safari | 增加 2.5×、3.0× 和宽屏快捷键 | [安装](https://raw.githubusercontent.com/HandSomeWjx/userscripts/main/scripts/bilibili-speed.user.js) |
+| YouTube 倍速滑条 | 2.8.7 | YouTube | Edge / Chrome / Safari | 分别设置平时和长按时的播放速度 | [安装](https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/youtube-speed-wheel.user.js) |
+| Gamer520 百度网盘直开 | 1.4.3 | gamer520.com、gamers520.com 及子域名 | Edge / Chrome / Safari | 在电脑上点击二维码打开网盘 | [安装](https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/gamer520-baidu-direct.user.js) |
+| B站播放器倍速 | 1.1.9 | www.bilibili.com | Edge / Chrome / Safari | 增加 2.5×、3.0× 和宽屏快捷键 | [安装](https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/bilibili-speed.user.js) |
 
 **从旧版迁移**　请用上表链接重新安装一次，确认使用新地址。B 站的 Edge 和 Safari 版已合并，请先停用旧版，只启用统一版，避免快捷键重复响应。
 
@@ -22,7 +22,7 @@
 
 ## 更新与回滚
 
-查看[更新记录](CHANGELOG.md)。如需回滚，维护者把旧版逻辑恢复到原文件，保留更新地址，将版本号提高到当前发布版以上，再检查并发布。例如 2.8.6 有问题，可将修复后的旧逻辑发布为 2.8.7。
+查看[更新记录](CHANGELOG.md)。如需回滚，维护者把旧版逻辑恢复到原文件，保留更新地址，将版本号提高到当前发布版以上，再检查并发布。例如 2.8.7 有问题，可将修复后的旧逻辑发布为 2.8.8。
 
 ## 源码与许可
 

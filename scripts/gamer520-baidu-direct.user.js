@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gamer520 百度网盘二维码电脑直开（修复版）
 // @namespace    sudo.gamer520.baidu-direct
-// @version      1.4.2
+// @version      1.4.3
 // @description  兼容 Gamer520 新子域名和二维码格式，点击百度网盘二维码或悬浮按钮直接在电脑打开。
 // @match        *://gamer520.com/*
 // @match        *://*.gamer520.com/*
@@ -9,9 +9,9 @@
 // @match        *://*.gamers520.com/*
 // @grant        none
 // @run-at       document-idle
-// @updateURL    https://raw.githubusercontent.com/HandSomeWjx/userscripts/main/scripts/gamer520-baidu-direct.user.js
-// @downloadURL  https://raw.githubusercontent.com/HandSomeWjx/userscripts/main/scripts/gamer520-baidu-direct.user.js
-// @homepageURL  https://github.com/HandSomeWjx/userscripts
+// @updateURL    https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/gamer520-baidu-direct.user.js
+// @downloadURL  https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/gamer520-baidu-direct.user.js
+// @homepageURL  https://github.com/HandSomeWjx/monkey-box
 // ==/UserScript==
 
 (function () {

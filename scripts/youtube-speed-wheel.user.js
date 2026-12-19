@@ -1,21 +1,21 @@
 // ==UserScript==
 // @name         Sudo YouTube Speed Wheel - Native Glass Slider
 // @namespace    sudo.youtube.arrow.speed
-// @version      2.8.6
+// @version      2.8.7
 // @description  Native-like horizontal speed slider, translucent glass and original temporary wheel.
 // @match        https://www.youtube.com/*
 // @match        https://youtube.com/*
 // @run-at       document-idle
 // @grant        none
 // @noframes
-// @updateURL    https://raw.githubusercontent.com/HandSomeWjx/userscripts/main/scripts/youtube-speed-wheel.user.js
-// @downloadURL  https://raw.githubusercontent.com/HandSomeWjx/userscripts/main/scripts/youtube-speed-wheel.user.js
-// @homepageURL  https://github.com/HandSomeWjx/userscripts
+// @updateURL    https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/youtube-speed-wheel.user.js
+// @downloadURL  https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/youtube-speed-wheel.user.js
+// @homepageURL  https://github.com/HandSomeWjx/monkey-box
 // ==/UserScript==
 
 (function () {
     'use strict';
-    const SCRIPT_VERSION = '2.8.6';
+    const SCRIPT_VERSION = '2.8.7';
 
     if (!['www.youtube.com', 'youtube.com'].includes(location.hostname)) return;
     if (window.__sudoYTWheelV285) return;

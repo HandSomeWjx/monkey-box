@@ -1,16 +1,16 @@
 // ==UserScript==
 // @name         B站播放器 2.5x / 3.0x 倍速
 // @namespace    sudo.bilibili.speed
-// @version      1.1.8
+// @version      1.1.9
 // @description  Add T widescreen toggle; preserve image viewer, hold-to-speed and clear-glass UI.
 // @author       sudo
 // @match        https://www.bilibili.com/*
 // @icon         https://www.bilibili.com/favicon.ico
 // @grant        none
 // @run-at       document-start
-// @updateURL    https://raw.githubusercontent.com/HandSomeWjx/userscripts/main/scripts/bilibili-speed.user.js
-// @downloadURL  https://raw.githubusercontent.com/HandSomeWjx/userscripts/main/scripts/bilibili-speed.user.js
-// @homepageURL  https://github.com/HandSomeWjx/userscripts
+// @updateURL    https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/bilibili-speed.user.js
+// @downloadURL  https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/bilibili-speed.user.js
+// @homepageURL  https://github.com/HandSomeWjx/monkey-box
 // ==/UserScript==
 
 (function () {

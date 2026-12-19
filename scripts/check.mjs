@@ -7,7 +7,7 @@ const files = readdirSync('scripts').filter(f => f.endsWith('.user.js'));
 assert(files.length, '未找到用户脚本');
 for (const file of files) {
   const path = 'scripts/' + file;
-  const url = 'https://raw.githubusercontent.com/HandSomeWjx/userscripts/main/' + path;
+  const url = 'https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/' + path;
   const source = readFileSync(path, 'utf8');
   const check = (ok, reason) => assert(ok, file + ' ' + reason);
   execFileSync(process.execPath, ['--check', path]);
