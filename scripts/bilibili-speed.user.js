@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         B站播放器 2.5x / 3.0x 倍速
 // @namespace    sudo.bilibili.speed
-// @version      1.1.10
-// @description  按 Y 切换宽屏，按 T 切换网页全屏，保留看图、长按变速和清透玻璃界面。
+// @version      1.1.11
+// @description  按 W 切换网页全屏，按 E 切换宽屏，覆盖原生投币和收藏快捷键，保留看图、长按变速和清透玻璃界面。
 // @author       sudo
 // @match        https://www.bilibili.com/*
 // @icon         https://www.bilibili.com/favicon.ico
@@ -427,23 +427,30 @@
             hideHud();
         }
 
-        window.addEventListener('keydown', event => {
+        function handleScreenShortcut(event, activate) {
             const key = event.key.toLowerCase();
-            if (key === 'y' || key === 't') {
-                if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-                    event.isComposing || event.keyCode === 229 || imageViewerOpen()) return;
-                if (event.composedPath().some(node => node instanceof Element &&
-                    (editable(node) || node.isContentEditable || node.closest('[role="textbox"]')))) return;
-                const player = playerVideo()?.closest('.bpx-player-container');
-                if (!player || document.fullscreenElement || document.webkitFullscreenElement) return;
-                const screen = player.dataset.screen;
-                if (screen === 'full' || (key === 'y' && screen === 'web')) return;
-                const button = player.querySelector(key === 'y' ? '.bpx-player-ctrl-wide' : '.bpx-player-ctrl-web');
-                if (!button || !button.getClientRects().length) return;
-                stopKey(event);
-                if (!event.repeat) button.click();
-                return;
-            }
+            if (key !== 'w' && key !== 'e') return false;
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+                event.isComposing || event.keyCode === 229) return false;
+            if (event.composedPath().some(node => node instanceof Element &&
+                (editable(node) || node.isContentEditable || node.closest('[role="textbox"]')))) return false;
+            const player = document.querySelector('.bpx-player-container');
+            if (!player) return false;
+
+            // W/E replace native coin/favorite shortcuts. Consume both phases
+            // even when a screen switch is unavailable, so neither action leaks.
+            stopKey(event);
+            if (!activate || event.repeat || imageViewerOpen() || !playerVideo() ||
+                document.fullscreenElement || document.webkitFullscreenElement) return true;
+            const screen = player.dataset.screen;
+            if (screen === 'full' || (key === 'e' && screen === 'web')) return true;
+            const button = player.querySelector(key === 'e' ? '.bpx-player-ctrl-wide' : '.bpx-player-ctrl-web');
+            if (button && button.getClientRects().length) button.click();
+            return true;
+        }
+
+        window.addEventListener('keydown', event => {
+            if (handleScreenShortcut(event, true)) return;
             // Let an open image viewer receive its own left/right navigation.
             // Never convert a photo-navigation keyup into a video seek.
             if ((event.key === 'ArrowRight' || event.key === 'ArrowLeft' ||
@@ -466,6 +473,7 @@
             }
         }, true);
         window.addEventListener('keyup', event => {
+            if (handleScreenShortcut(event, false)) return;
             if ((event.key === 'ArrowRight' || event.key === 'ArrowLeft' ||
                  event.key === 'ArrowUp' || event.key === 'ArrowDown') && imageViewerOpen()) {
                 if (keyIsDown || holdActive) finishHold(false);
