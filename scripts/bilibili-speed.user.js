@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         B站播放器 2.5x / 3.0x 倍速
 // @namespace    sudo.bilibili.speed
-// @version      1.1.9
-// @description  Add T widescreen toggle; preserve image viewer, hold-to-speed and clear-glass UI.
+// @version      1.1.10
+// @description  按 Y 切换宽屏，按 T 切换网页全屏，保留看图、长按变速和清透玻璃界面。
 // @author       sudo
 // @match        https://www.bilibili.com/*
 // @icon         https://www.bilibili.com/favicon.ico
@@ -428,19 +428,20 @@
         }
 
         window.addEventListener('keydown', event => {
-            // v1.1.7: toggle native widescreen with T (YouTube-style).
-            if (event.key.toLowerCase() === 't') {
+            const key = event.key.toLowerCase();
+            if (key === 'y' || key === 't') {
                 if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
                     event.isComposing || event.keyCode === 229 || imageViewerOpen()) return;
                 if (event.composedPath().some(node => node instanceof Element &&
                     (editable(node) || node.isContentEditable || node.closest('[role="textbox"]')))) return;
-                const video = playerVideo();
-                const wide = video && video.closest('.bpx-player-container')
-                    ?.querySelector('.bpx-player-ctrl-wide');
-                if (!wide || !wide.getClientRects().length || document.fullscreenElement ||
-                    document.webkitFullscreenElement) return;
+                const player = playerVideo()?.closest('.bpx-player-container');
+                if (!player || document.fullscreenElement || document.webkitFullscreenElement) return;
+                const screen = player.dataset.screen;
+                if (screen === 'full' || (key === 'y' && screen === 'web')) return;
+                const button = player.querySelector(key === 'y' ? '.bpx-player-ctrl-wide' : '.bpx-player-ctrl-web');
+                if (!button || !button.getClientRects().length) return;
                 stopKey(event);
-                if (!event.repeat) wide.click();
+                if (!event.repeat) button.click();
                 return;
             }
             // Let an open image viewer receive its own left/right navigation.

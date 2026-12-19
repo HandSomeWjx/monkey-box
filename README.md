@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | YouTube 倍速滑条 | 2.8.7 | YouTube | Edge / Chrome / Safari | 分别设置平时和长按时的播放速度 | [安装](https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/youtube-speed-wheel.user.js) |
 | Gamer520 百度网盘直开 | 1.4.3 | gamer520.com、gamers520.com 及子域名 | Edge / Chrome / Safari | 在电脑上点击二维码打开网盘 | [安装](https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/gamer520-baidu-direct.user.js) |
-| B站播放器倍速 | 1.1.9 | www.bilibili.com | Edge / Chrome / Safari | 增加 2.5×、3.0× 和宽屏快捷键 | [安装](https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/bilibili-speed.user.js) |
+| B站播放器倍速 | 1.1.10 | www.bilibili.com | Edge / Chrome / Safari | 增加 2.5×、3.0×，Y 切换宽屏，T 切换网页全屏 | [安装](https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/bilibili-speed.user.js) |
 
 **从旧版迁移**　请用上表链接重新安装一次，确认使用新地址。B 站的 Edge 和 Safari 版已合并，请先停用旧版，只启用统一版，避免快捷键重复响应。
 
@@ -18,7 +18,7 @@
 
 - **YouTube**　点击播放器旁的倍速按钮，拖动玻璃质感滑条或用加减按钮调速。按住 → 临时变速，同时按 ↑ 或 ↓ 换挡，松开 → 恢复。
 - **Gamer520**　点页面中识别出的百度网盘二维码或悬浮按钮。脚本会尝试从附近文字中找到提取码并带到网盘链接里。
-- **B 站**　在播放器原生倍速菜单选择 2.5× 或 3.0×。按住 → 临时变速，配合 ↑ 或 ↓ 换挡，按 T 切换宽屏。保留清透玻璃界面，浏览图片时方向键仍可翻图。
+- **B 站**　在播放器原生倍速菜单选择 2.5× 或 3.0×。按住 → 临时变速，配合 ↑ 或 ↓ 换挡，按 Y 切换宽屏，按 T 切换网页全屏。保留清透玻璃界面，浏览图片时方向键仍可翻图。
 
 ## 更新与回滚
 
