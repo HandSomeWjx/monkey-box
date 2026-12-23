@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         Sudo YouTube Speed Wheel - Native Glass Slider
 // @namespace    sudo.youtube.arrow.speed
-// @version      2.8.7
+// @version      2.8.8
 // @description  Native-like horizontal speed slider, translucent glass and original temporary wheel.
 // @match        https://www.youtube.com/*
 // @match        https://youtube.com/*
-// @run-at       document-idle
+// @run-at       document-start
 // @grant        none
 // @noframes
 // @updateURL    https://raw.githubusercontent.com/HandSomeWjx/monkey-box/main/scripts/youtube-speed-wheel.user.js
@@ -13,9 +13,45 @@
 // @homepageURL  https://github.com/HandSomeWjx/monkey-box
 // ==/UserScript==
 
-(function () {
+(function (initialize) {
     'use strict';
-    const SCRIPT_VERSION = '2.8.7';
+    if (!['www.youtube.com', 'youtube.com'].includes(location.hostname)) return;
+    if (window.__sudoYTWheelHomeEndV288 || window.__sudoYTWheelV285) return;
+    window.__sudoYTWheelHomeEndV288 = true;
+
+    // Register before the player installs its own keyboard shortcuts.
+    function pageNavigation(event) {
+        if (event.key !== 'Home' && event.key !== 'End') return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+            event.isComposing) return;
+        if (location.pathname !== '/watch' && !location.pathname.startsWith('/live/')) return;
+        if (document.fullscreenElement || document.webkitFullscreenElement ||
+            document.querySelector('video.html5-main-video')?.webkitDisplayingFullscreen) return;
+        if (event.composedPath().some(node => node instanceof Element &&
+            node.closest('input,textarea,select,[contenteditable],[role="textbox"]'))) return;
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (event.type === 'keydown') {
+            const root = document.scrollingElement || document.documentElement;
+            if (root) window.scrollTo({
+                top: event.key === 'Home' ? 0 : root.scrollHeight,
+                left: window.scrollX, behavior: 'instant'
+            });
+        }
+    }
+    window.addEventListener('keydown', pageNavigation, true);
+    window.addEventListener('keyup', pageNavigation, true);
+
+    // Keep the existing player UI initialization after the DOM is ready.
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initialize, { once: true });
+    } else {
+        initialize();
+    }
+})(function () {
+    'use strict';
+    const SCRIPT_VERSION = '2.8.8';
 
     if (!['www.youtube.com', 'youtube.com'].includes(location.hostname)) return;
     if (window.__sudoYTWheelV285) return;
@@ -882,4 +918,4 @@
         childList: true, subtree: true
     });
     setInterval(refresh, 1100);
-})();
+});
